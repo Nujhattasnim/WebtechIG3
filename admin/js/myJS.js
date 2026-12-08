@@ -1,4 +1,3 @@
-// Validate Existing Employee Search
 function validateSearchEmployee() {
     var search = document.getElementById("search_employee").value;
 
@@ -14,7 +13,6 @@ function validateSearchEmployee() {
 }
 
 
-// Validate Username
 function validateUsername() {
     var username = document.getElementById("user_name").value;
 
@@ -29,8 +27,6 @@ function validateUsername() {
     }
 }
 
-
-// Validate Email
 function validateEmail() {
     var email = document.getElementById("user_email").value;
     var atPosition = email.indexOf("@");
@@ -42,7 +38,7 @@ function validateEmail() {
         return false;
     }
     else if (atPosition == -1 || dotPosition == -1 ||
-             dotPosition < atPosition + 2 ||
+             dotPosition < atPosition ||
              dotPosition == email.length - 1) {
         document.getElementById("emailError").innerHTML =
             "Please enter a valid email address";
@@ -55,7 +51,6 @@ function validateEmail() {
 }
 
 
-// Validate Password
 function validatePassword() {
     var password = document.getElementById("user_pass").value;
     var username = document.getElementById("user_name").value;
@@ -95,7 +90,6 @@ function validatePassword() {
 }
 
 
-// Validate Confirm Password
 function validateConfirmPassword() {
     var password = document.getElementById("user_pass").value;
     var confirmPassword = document.getElementById("confirm_password").value;
@@ -117,7 +111,6 @@ function validateConfirmPassword() {
 }
 
 
-// Validate User Role
 function validateRole() {
     var role = document.getElementById("user_role").value;
 
@@ -133,7 +126,6 @@ function validateRole() {
 }
 
 
-// Validate Account Status
 function validateStatus() {
     var status = document.getElementById("status_options").value;
 
@@ -149,7 +141,6 @@ function validateStatus() {
 }
 
 
-// Validate Employee ID
 function validateEmployeeID() {
     var employeeID = document.getElementById("employee_id").value;
 
@@ -170,7 +161,6 @@ function validateEmployeeID() {
 }
 
 
-// Validate Department
 function validateDepartment() {
     var department = document.getElementById("department_options").value;
 
@@ -186,7 +176,6 @@ function validateDepartment() {
 }
 
 
-// Validate Designation
 function validateDesignation() {
     var designation = document.getElementById("designation").value;
 
@@ -207,7 +196,6 @@ function validateDesignation() {
 }
 
 
-// Validate Joining Date
 function validateJoiningDate() {
     var joiningDate = document.getElementById("joining_date").value;
 
@@ -245,7 +233,6 @@ function validateJoiningDate() {
 }
 
 
-// Check Date Format and Validity
 function isValidDate(date) {
     if (!/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/.test(date)) {
         return false;
@@ -269,7 +256,6 @@ function isValidDate(date) {
 }
 
 
-// Validate Experience
 function validateExperience() {
     var experience = document.getElementById("experience").value;
 
@@ -285,7 +271,6 @@ function validateExperience() {
 }
 
 
-// Validate Start Time
 function validateStartTime() {
     var startTime = document.getElementById("start_time").value;
 
@@ -311,7 +296,6 @@ function validateStartTime() {
 }
 
 
-// Validate End Time
 function validateEndTime() {
     var startTime = document.getElementById("start_time").value;
     var endTime = document.getElementById("end_time").value;
@@ -340,7 +324,6 @@ function validateEndTime() {
 }
 
 
-// Validate Full Name
 function validateName() {
     var name = document.getElementById("fullname").value;
 
@@ -360,7 +343,6 @@ function validateName() {
 }
 
 
-// Validate Phone Number
 function validatePhone() {
     var phone = document.getElementById("user_phone").value;
 
@@ -381,7 +363,6 @@ function validatePhone() {
 }
 
 
-// Validate Gender
 function validateGender() {
     var male = document.getElementById("gender_m").checked;
     var female = document.getElementById("gender_f").checked;
@@ -398,7 +379,6 @@ function validateGender() {
 }
 
 
-// Validate Date of Birth
 function validateDOB() {
     let dob = document.getElementById("date_of_birth").value;
 
@@ -435,7 +415,6 @@ function validateDOB() {
 }
 
 
-// Validate Address
 function validateAddress() {
     var address = document.getElementById("address").value;
 
@@ -451,7 +430,6 @@ function validateAddress() {
 }
 
 
-// Validate NID
 function validateNID() {
     var nid = document.getElementById("identity_number").value;
 
@@ -472,7 +450,6 @@ function validateNID() {
 }
 
 
-// Validate Identity Document
 function validateIdentityDocument() {
     var identityDocument = document.getElementById("identity_document").value;
 
@@ -492,7 +469,6 @@ function validateIdentityDocument() {
 }
 
 
-// Validate Profile Photo
 function validateProfilePhoto() {
     var profilePhoto = document.getElementById("profile_photo").value;
 
@@ -514,7 +490,6 @@ function validateProfilePhoto() {
 }
 
 
-// Validate Account Creation Date
 function validateCreationDate() {
     var creationDate = document.getElementById("account_creation_datetime").value;
 
@@ -530,7 +505,6 @@ function validateCreationDate() {
 }
 
 
-// Validate Confirmation
 function validateConfirmation() {
     var confirmation = document.getElementById("information_verified").checked;
 
@@ -546,7 +520,6 @@ function validateConfirmation() {
 }
 
 
-// Validate Admin Registration Form
 function validateAdminForm() {
     var usernameValid = validateUsername();
     var emailValid = validateEmail();
@@ -584,6 +557,7 @@ function validateAdminForm() {
 
         document.querySelector("form").reset();
 
+        
         var errors = document.getElementsByTagName("span");
 
         for (var i = 0; i < errors.length; i++) {
