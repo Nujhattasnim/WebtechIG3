@@ -570,3 +570,58 @@ function validateAdminForm() {
         return false;
     }
 }
+
+function searchAdmin()
+{
+    var xttp = new XMLHttpRequest();
+    let searchdata = document.getElementById("search_employee").value;
+
+    xttp.onreadystatechange = function() {
+
+        if (this.readyState == 4 && this.status == 200) {
+
+            let jsonobj = JSON.parse(this.responseText);
+
+            if (jsonobj.status == "not_found") {
+
+                document.getElementById("searchResult").innerHTML = "No user found";
+
+            }
+            else {
+
+                document.getElementById("user_name").value = jsonobj.username;
+                document.getElementById("user_email").value = jsonobj.email;
+                document.getElementById("user_role").value = jsonobj.role;
+                document.getElementById("status_options").value = jsonobj.account_status;
+
+                document.getElementById("selected_employee_id").value = jsonobj.employee_id;
+                document.getElementById("employee_id").value = jsonobj.employee_id;
+                document.getElementById("department_options").value = jsonobj.department;
+                document.getElementById("designation").value = jsonobj.designation;
+                document.getElementById("joining_date").value = jsonobj.joining_date;
+                document.getElementById("experience").value = jsonobj.experience;
+                document.getElementById("start_time").value = jsonobj.start_time;
+                document.getElementById("end_time").value = jsonobj.end_time;
+
+                document.getElementById("fullname").value = jsonobj.fullname;
+                document.getElementById("user_phone").value = jsonobj.phone;
+
+                document.getElementById("gender_m").checked = (jsonobj.gender == "male");
+                document.getElementById("gender_f").checked = (jsonobj.gender == "female");
+
+                document.getElementById("date_of_birth").value = jsonobj.dob;
+                document.getElementById("address").value = jsonobj.address;
+                document.getElementById("identity_number").value = jsonobj.nid;
+
+                document.getElementById("account_creation_datetime").value = jsonobj.account_creation_datetime;
+
+                document.getElementById("searchResult").innerHTML = "User details loaded successfully.";
+
+            }
+        }
+    };
+
+    xttp.open("GET", "../control/admin_search_control.php?searchkey=" + searchdata, true);
+
+    xttp.send();
+}

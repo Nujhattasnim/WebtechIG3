@@ -1,31 +1,49 @@
+<?php
 
-<?php include "../control/admin_registration_control.php"; ?>
+session_start();
+
+if (!isset($_SESSION["username"])) {
+    header("Location: ../commonui/login.php");
+    exit;
+}
+
+if ($_SESSION["role"] != "Admin") {
+    header("Location: ../commonui/homepage.php");
+    exit;
+}
+
+include "../control/admin_registration_control.php";
+
+?>
 
 <!DOCTYPE html>
 <html>
     <head>
         <title>Admin Registration - PCMS</title>
         <link rel="stylesheet" href="../css/style.css">
-        <script src="js/myJS.js" defer></script>
+        <script src="js/myJS.js"></script>
     </head>
 
     <body>
 
         <header>
-            <a href="../commonui/homepage.html">
+            <a href="../commonui/homepage.php">
                 <img src="../images/logo.png" alt="PCMS Logo">
             </a>
             <h2 id="page-title">Prison Cell Management System</h2>
         </header>
 
         <nav class="navbar">
-            <a href="../commonui/homepage.html">Home</a>
-            <a href="../commonui/login.html">Login</a>
+            <a href="../commonui/homepage.php">Home</a>
+            <a href="../control/logout.php">Logout</a>
         </nav>
 
         <h2>User Registration Form</h2>
 
-        <form method="POST" enctype="multipart/form-data" onsubmit="return validateAdminForm()">
+        <?php if (!empty($successMessage)) { echo "<p>" . htmlspecialchars($successMessage) . "</p>"; } ?>
+        <?php if (!empty($operationError)) { echo "<p>" . htmlspecialchars($operationError) . "</p>"; } ?>
+
+        <form method="POST" enctype="multipart/form-data">
 
             <fieldset>
                 <legend>Existing User Verification</legend>
@@ -39,19 +57,42 @@
                         <td>
                             <input type="search" id="search_employee"
                                    name="search_emp"
-                                   placeholder="Enter employee username"
-                                   oninput="validateSearchEmployee()">
+                                   placeholder="Enter employee username">
 
                             <span id="searchEmployeeError"><?php echo $searchEmployeeError; ?></span>
                         </td>
 
                         <td>
-                            <input type="button" value="Check User">
+                            <input type="button" value="Check User" onclick="searchAdmin()">
+                            <span id="searchResult"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="selected_employee_id">Select Employee ID:</label>
+                        </td>
+                        <td>
+                            <select id="selected_employee_id" name="selected_employee_id">
+                                <option value="">Select Employee ID</option>
+                                <?php
+                                if ($adminList) {
+                                    while ($admin = $adminList->fetch_assoc()) {
+                                        $selectedOption = ($selectedEmployeeID == $admin["employee_id"]) ? "selected" : "";
+                                        echo "<option value=\"" . htmlspecialchars($admin["employee_id"]) . "\" $selectedOption>" .
+                                             htmlspecialchars($admin["employee_id"]) . "</option>";
+                                    }
+                                }
+                                ?>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="submit" name="load_user" value="Load User" formnovalidate>
                         </td>
                     </tr>
                 </table>
             </fieldset>
 
+            <input type="hidden" name="original_employee_id" value="<?php echo htmlspecialchars($selectedEmployeeID, ENT_QUOTES); ?>">
 
             <fieldset>
                 <legend>Account Information</legend>
@@ -65,7 +106,7 @@
                         <td>
                             <input type="text" id="user_name" name="user"
                                    placeholder="Enter username"
-                                   oninput="validateUsername()">
+                                   value="<?php echo htmlspecialchars($formData["username"], ENT_QUOTES); ?>">
 
                             <span id="usernameError"><?php echo $usernameError; ?></span>
                         </td>
@@ -77,7 +118,7 @@
                         <td>
                             <input type="text" id="user_email" name="email"
                                    placeholder="example@gmail.com"
-                                   oninput="validateEmail()">
+                                   value="<?php echo htmlspecialchars($formData["email"], ENT_QUOTES); ?>">
 
                             <span id="emailError"><?php echo $emailError; ?></span>
                         </td>
@@ -90,8 +131,7 @@
 
                         <td>
                             <input type="password" id="user_pass" name="pass"
-                                   placeholder="Enter password"
-                                   oninput="validatePassword()">
+                                   placeholder="Enter password">
 
                             <span id="passwordError"><?php echo $passwordError; ?></span>
                         </td>
@@ -103,8 +143,7 @@
                         <td>
                             <input type="password" id="confirm_password"
                                    name="confirm_pass"
-                                   placeholder="Re-enter password"
-                                   oninput="validateConfirmPassword()">
+                                   placeholder="Re-enter password">
 
                             <span id="confirmPasswordError"><?php echo $confirmPasswordError; ?></span>
                         </td>
@@ -119,7 +158,7 @@
                             <input type="text" id="user_role" name="user_role"
                                    list="role_options"
                                    placeholder="Select user role"
-                                   oninput="validateRole()">
+                                   value="<?php echo htmlspecialchars($formData["role"], ENT_QUOTES); ?>">
 
                             <datalist id="role_options">
                                 <option value="Admin">
@@ -136,11 +175,10 @@
                         </td>
 
                         <td>
-                            <select id="status_options" name="account_status"
-                                    onchange="validateStatus()">
+                            <select id="status_options" name="account_status">
 
-                                <option value="active">Active</option>
-                                <option value="suspended">Suspended</option>
+                                <option value="active" <?php echo ($formData["status"] == "active") ? "selected" : ""; ?>>Active</option>
+                                <option value="suspended" <?php echo ($formData["status"] == "suspended") ? "selected" : ""; ?>>Suspended</option>
 
                             </select>
 
@@ -149,7 +187,6 @@
                     </tr>
                 </table>
             </fieldset>
-
 
             <fieldset>
                 <legend>Employment Information</legend>
@@ -163,7 +200,7 @@
                         <td>
                             <input type="text" id="employee_id" name="emp_id"
                                    placeholder="Enter employee ID"
-                                   oninput="validateEmployeeID()">
+                                   value="<?php echo htmlspecialchars($formData["employeeId"], ENT_QUOTES); ?>">
 
                             <span id="employeeIdError"><?php echo $employeeIdError; ?></span>
                         </td>
@@ -173,13 +210,12 @@
                         </td>
 
                         <td>
-                            <select id="department_options" name="dept"
-                                    onchange="validateDepartment()">
+                            <select id="department_options" name="dept">
 
-                                <option value="admin">Administration</option>
-                                <option value="jailer">Jailer Operations</option>
-                                <option value="doctor">Medical Center</option>
-                                <option value="visitor">Visitor Management</option>
+                                <option value="admin" <?php echo ($formData["department"] == "admin") ? "selected" : ""; ?>>Administration</option>
+                                <option value="jailer" <?php echo ($formData["department"] == "jailer") ? "selected" : ""; ?>>Jailer Operations</option>
+                                <option value="doctor" <?php echo ($formData["department"] == "doctor") ? "selected" : ""; ?>>Medical Center</option>
+                                <option value="visitor" <?php echo ($formData["department"] == "visitor") ? "selected" : ""; ?>>Visitor Management</option>
 
                             </select>
 
@@ -195,7 +231,7 @@
                         <td>
                             <input type="text" id="designation" name="desig"
                                    placeholder="Enter designation"
-                                   oninput="validateDesignation()">
+                                   value="<?php echo htmlspecialchars($formData["designation"], ENT_QUOTES); ?>">
 
                             <span id="designationError"><?php echo $designationError; ?></span>
                         </td>
@@ -207,7 +243,7 @@
                         <td>
                             <input type="text" id="joining_date" name="join_date"
                                    placeholder="dd/mm/yyyy"
-                                   oninput="validateJoiningDate()">
+                                   value="<?php echo htmlspecialchars($formData["joiningDate"], ENT_QUOTES); ?>">
 
                             <span id="joiningDateError"><?php echo $joiningDateError; ?></span>
                         </td>
@@ -222,7 +258,7 @@
                             <input type="text" id="experience" name="exp"
                                    list="experience_options"
                                    placeholder="Select work experience"
-                                   oninput="validateExperience()">
+                                   value="<?php echo htmlspecialchars($formData["experience"], ENT_QUOTES); ?>">
 
                             <datalist id="experience_options">
                                 <option value="Less than 1 Year">
@@ -243,7 +279,7 @@
 
                             <input type="text" id="start_time" name="start_time"
                                    placeholder="HH:MM"
-                                   oninput="validateStartTime()">
+                                   value="<?php echo htmlspecialchars($formData["startTime"], ENT_QUOTES); ?>">
 
                             <span id="startTimeError"><?php echo $startTimeError; ?></span>
 
@@ -251,14 +287,13 @@
 
                             <input type="text" id="end_time" name="end_time"
                                    placeholder="HH:MM"
-                                   oninput="validateEndTime()">
+                                   value="<?php echo htmlspecialchars($formData["endTime"], ENT_QUOTES); ?>">
 
                             <span id="endTimeError"><?php echo $endTimeError; ?></span>
                         </td>
                     </tr>
                 </table>
             </fieldset>
-
 
             <fieldset>
                 <legend>Personal and Contact Details</legend>
@@ -272,7 +307,7 @@
                         <td>
                             <input type="text" id="fullname" name="name"
                                    placeholder="Enter full name"
-                                   oninput="validateName()">
+                                   value="<?php echo htmlspecialchars($formData["name"], ENT_QUOTES); ?>">
 
                             <span id="nameError"><?php echo $nameError; ?></span>
                         </td>
@@ -284,7 +319,7 @@
                         <td>
                             <input type="text" id="user_phone" name="phone"
                                    placeholder="01XXXXXXXXX"
-                                   oninput="validatePhone()">
+                                   value="<?php echo htmlspecialchars($formData["phone"], ENT_QUOTES); ?>">
 
                             <span id="phoneError"><?php echo $phoneError; ?></span>
                         </td>
@@ -296,13 +331,13 @@
                         <td>
                             <input type="radio" id="gender_m" name="gender"
                                    value="male"
-                                   onchange="validateGender()">
+                                   <?php echo ($formData["gender"] == "male") ? "checked" : ""; ?>>
 
                             <label for="gender_m">Male</label>
 
                             <input type="radio" id="gender_f" name="gender"
                                    value="female"
-                                   onchange="validateGender()">
+                                   <?php echo ($formData["gender"] == "female") ? "checked" : ""; ?>>
 
                             <label for="gender_f">Female</label>
 
@@ -316,7 +351,7 @@
                         <td>
                             <input type="text" id="date_of_birth" name="dob"
                                    placeholder="dd/mm/yyyy"
-                                   oninput="validateDOB()">
+                                   value="<?php echo htmlspecialchars($formData["dob"], ENT_QUOTES); ?>">
 
                             <span id="dobError"><?php echo $dobError; ?></span>
                         </td>
@@ -329,15 +364,13 @@
 
                         <td colspan="3">
                             <textarea id="address" name="addr" rows="3"
-                                      placeholder="Enter permanent address"
-                                      oninput="validateAddress()"></textarea>
+                                      placeholder="Enter permanent address"><?php echo htmlspecialchars($formData["address"]); ?></textarea>
 
                             <span id="addressError"><?php echo $addressError; ?></span>
                         </td>
                     </tr>
                 </table>
             </fieldset>
-
 
             <fieldset>
                 <legend>Identity and Account Verification</legend>
@@ -351,7 +384,7 @@
                         <td>
                             <input type="text" id="identity_number" name="nid"
                                    placeholder="Enter NID number"
-                                   oninput="validateNID()">
+                                   value="<?php echo htmlspecialchars($formData["nid"], ENT_QUOTES); ?>">
 
                             <span id="nidError"><?php echo $nidError; ?></span>
                         </td>
@@ -361,10 +394,10 @@
                         </td>
 
                         <td>
-                            <input type="file" id="identity_document" name="id_doc"
-                                   onchange="validateIdentityDocument()">
+                            <input type="file" id="identity_document" name="id_doc">
 
                             <span id="identityDocumentError"><?php echo $identityDocumentError; ?></span>
+                            <?php if ($identityName != "") { echo "<p>Current document: " . htmlspecialchars($identityName) . "</p>"; } ?>
                         </td>
                     </tr>
 
@@ -374,10 +407,10 @@
                         </td>
 
                         <td>
-                            <input type="file" id="profile_photo" name="pfp"
-                                   onchange="validateProfilePhoto()">
+                            <input type="file" id="profile_photo" name="pfp">
 
                             <span id="profilePhotoError"><?php echo $profilePhotoError; ?></span>
+                            <?php if ($photoName != "") { echo "<p>Current photo: " . htmlspecialchars($photoName) . "</p>"; } ?>
                         </td>
 
                         <td>
@@ -390,14 +423,13 @@
                             <input type="datetime-local"
                                    id="account_creation_datetime"
                                    name="creation_datetime"
-                                   onchange="validateCreationDate()">
+                                   value="<?php echo htmlspecialchars($formData["creationDate"], ENT_QUOTES); ?>">
 
                             <span id="creationDateError"><?php echo $creationDateError; ?></span>
                         </td>
                     </tr>
                 </table>
             </fieldset>
-
 
             <fieldset>
                 <legend>Confirmation</legend>
@@ -406,8 +438,7 @@
                     <tr>
                         <td>
                             <input type="checkbox" id="information_verified"
-                                   name="info_verify" value="yes"
-                                   onchange="validateConfirmation()">
+                                   name="info_verify" value="yes">
                         </td>
 
                         <td>
@@ -421,20 +452,18 @@
                 </table>
             </fieldset>
 
-
             <div class="form-buttons">
                 <input type="submit" name="register" value="Register User">
-                <input type="submit" name="clear" value="Clear Form"></input>
+                <input type="submit" name="delete_user" value="Delete User" formnovalidate onclick="return confirm('Are you sure you want to delete the selected user?')">
+                <input type="submit" name="clear" value="Clear Form" formnovalidate>
             </div>
 
         </form>
-
 
         <footer>
             <p><b>Prison Cell Management System (PCMS)</b></p>
             <p>Organized Records | Efficient Management | Secure Access</p>
         </footer>
-
 
         <div class="help-widget">
             <button type="button" class="help-button">
@@ -447,12 +476,11 @@
 
                 <ul>
                     <li>Enter the existing user's username to check their details.</li>
-                    <li>Fill in the account information and select the appropriate role.</li>
-                    <li>Enter the employee's employment and personal details.</li>
-                    <li>Provide the identity details and upload the required documents.</li>
-                    <li>Confirm that the information is accurate, then click Register User.</li>
+                    <li>Select an employee ID from the dropdown and click Load User to display the user's information.</li>
+                    <li>Update the information and click Register User to save the changes.</li>
+                    <li>Select an employee ID and click Delete User to remove that user.</li>
                     <li>Click Clear Form to reset the fields.</li>
-                    <li>Use Home or Login in the navigation bar to visit another page.</li>
+                    <li>Use Home or Logout in the navigation bar to visit another page.</li>
                 </ul>
             </div>
         </div>
