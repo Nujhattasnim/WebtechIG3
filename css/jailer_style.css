@@ -30,6 +30,8 @@ h2 {
 }
 
 
+
+
 hr {
     margin: 20px 25px;
     border: 1px solid lightgray;
@@ -48,8 +50,8 @@ form {
 
 
 fieldset {
-    margin-bottom: 25px;
-    padding: 20px;
+    margin-bottom: 4px;
+    padding: 2px;
     border: 1px solid lightgray;
     border-radius: 10px;
     background-color: whitesmoke;
@@ -57,7 +59,7 @@ fieldset {
 }
 
 legend {
-    padding: 0 10px;
+    padding: 0 2px;
     color: navy;
     font-weight: bold;
     font-size: 17px;
@@ -210,3 +212,13 @@ p a:hover {
 fieldset {
     overflow: hidden;
 }
+
+.error-text {
+    color: red;
+    font-size: 13px;
+    font-weight: bold;
+    display: block;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+    

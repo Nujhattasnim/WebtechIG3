@@ -1,14 +1,10 @@
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
+    padding: 0;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.6;
@@ -21,8 +17,8 @@ header {
     align-items: center;
     gap: 20px;
     padding-top: 20px;
-    padding-right: 25px;
     padding-bottom: 20px;
+    padding-right: 25px;
     padding-left: 25px;
     background-color: navy;
     box-shadow: 0 2px 8px gray;
@@ -68,8 +64,8 @@ hr {
     display: flex;
     gap: 10px;
     padding-top: 10px;
-    padding-right: 25px;
     padding-bottom: 10px;
+    padding-right: 25px;
     padding-left: 25px;
     background-color: darkslategray;
     position: sticky;
@@ -79,8 +75,8 @@ hr {
 
 .navbar a {
     padding-top: 10px;
-    padding-right: 20px;
     padding-bottom: 10px;
+    padding-right: 20px;
     padding-left: 20px;
     border-radius: 5px;
     color: white;
@@ -101,10 +97,7 @@ fieldset {
     position: relative;
     max-width: 1100px;
     margin: 25px auto;
-    padding-top: 20px;
-    padding-right: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
+    padding: 20px;
     border: 1px solid lightgray;
     border-radius: 10px;
     background-color: white;
@@ -140,11 +133,9 @@ table {
 }
 
 td {
-    padding-top: 10px;
-    padding-right: 10px;
-    padding-bottom: 10px;
-    padding-left: 10px;
+    padding: 10px;
     border: 1px solid lightgray;
+    vertical-align: middle;
 }
 
 tr:nth-child(even) {
@@ -169,10 +160,7 @@ li {
 }
 
 footer {
-    padding-top: 15px;
-    padding-right: 15px;
-    padding-bottom: 15px;
-    padding-left: 15px;
+    padding: 15px;
     background-color: navy;
     color: white;
     text-align: center;
@@ -187,12 +175,9 @@ footer b {
 }
 
 form {
-    max-width: 600px;
+    max-width: 1100px;
     margin: 25px auto;
-    padding-top: 25px;
-    padding-right: 25px;
-    padding-bottom: 25px;
-    padding-left: 25px;
+    padding: 25px;
     border: 1px solid lightgray;
     border-radius: 10px;
     background-color: white;
@@ -208,17 +193,37 @@ label {
 input,
 select,
 textarea {
-    display: block;
-    width: 100%;
-    padding-top: 10px;
-    padding-right: 10px;
-    padding-bottom: 10px;
-    padding-left: 10px;
+    width: 90%;
+    padding: 10px;
     margin-bottom: 15px;
     border: 1px solid gray;
     border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
+    vertical-align: middle;
+}
+
+td label {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+td input,
+td select,
+td textarea {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+}
+
+input[type="file"] {
+    display: block;
+    width: 100%;
 }
 
 input:focus,
@@ -228,12 +233,14 @@ textarea:focus {
 }
 
 button,
+input[type="button"],
 input[type="submit"],
 input[type="reset"] {
     display: inline-block;
+    width: auto;
     padding-top: 10px;
-    padding-right: 20px;
     padding-bottom: 10px;
+    padding-right: 20px;
     padding-left: 20px;
     border: none;
     border-radius: 5px;
@@ -241,12 +248,18 @@ input[type="reset"] {
     color: white;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    justify-content: center;
 }
 
 button:hover,
+input[type="button"]:hover,
 input[type="submit"]:hover,
 input[type="reset"]:hover {
     background-color: teal;
+}
+
+.form-buttons {
+    text-align: center;
 }
 
 .help-widget {
@@ -259,10 +272,7 @@ input[type="reset"]:hover {
 .help-button {
     width: 55px;
     height: 55px;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
+    padding: 0;
     border: 2px solid white;
     border-radius: 50%;
     background-color: teal;
@@ -285,11 +295,7 @@ input[type="reset"]:hover {
     bottom: 65px;
     width: 300px;
     max-width: 300px;
-    max-height: 500px;
-    padding-top: 15px;
-    padding-right: 15px;
-    padding-bottom: 15px;
-    padding-left: 15px;
+    padding: 15px;
     border: 1px solid lightgray;
     border-radius: 10px;
     background-color: white;
@@ -313,8 +319,8 @@ input[type="reset"]:hover {
 .help-panel ul {
     margin: 10px 0;
     padding-top: 0;
-    padding-right: 0;
     padding-bottom: 0;
+    padding-right: 0;
     padding-left: 20px;
 }
 

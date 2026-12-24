@@ -24,7 +24,7 @@ form.addEventListener("submit", function (event) {
     // Build a single error message string
     var errors = "";
 
-    //2. VALIDATION RULES 
+    
 
     // Full Name (letters + spaces only) 
     if (fullname === "") {
@@ -128,7 +128,7 @@ form.addEventListener("submit", function (event) {
 
     // Security Passcode (min 6 chars, at least 1 number, no regex) 
     if (passcode === "") {
-        errors += "Security Passcode cannot be empty.<br>";
+        errors += "invalid passcode.<br>";
     } else {
         var hasNumber = false;
         for (var i = 0; i < passcode.length; i++) {
